@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>My Online Shop</title>
+<style>
+body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f8f8f8; }
+header { background: #4CAF50; color: white; padding: 20px; text-align: center; }
+h1 { margin: 0; }
+#products { display: flex; flex-wrap: wrap; justify-content: center; padding: 20px; }
+.product { background: white; border: 1px solid #ddd; margin: 10px; padding: 15px; width: 200px; text-align: center; border-radius: 5px; }
+button { background: #4CAF50; color: white; border: none; padding: 10px 15px; cursor: pointer; border-radius: 3px; }
+button:hover { background: #45a049; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>My Online Shop</h1>
+</header>
+
+<div id="products"></div>
+
+<script>
+// Sample products
+const products = [
+  {id:1, name:"Product 1", price:10},
+  {id:2, name:"Product 2", price:20},
+  {id:3, name:"Product 3", price:30},
+  {id:4, name:"Product 4", price:40},
+  {id:5, name:"Product 5", price:50}
+];
+
+const productsDiv = document.getElementById("products");
+
+// Render products
+products.forEach(p => {
+  const div = document.createElement("div");
+  div.className = "product";
+  div.innerHTML = `<h3>${p.name}</h3>
+                   <p>Price: $${p.price}</p>
+                   <button onclick="addToCart(${p.id})">Add to Cart</button>`;
+  productsDiv.appendChild(div);
+});
+
+// Add to cart simulation
+function addToCart(id){
+  const product = products.find(p => p.id === id);
+  alert(product.name + " added to cart!");
+}
+</script>
+
+</body>
+</html>
